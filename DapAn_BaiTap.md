@@ -157,15 +157,15 @@ flowchart LR
     end
 
     KH --- UC_CO
-    UC_CO -. "<<include>>" .-> UC_KM
-    UC_CO -. "<<include>>" .-> UC_TT
-    UC_CO -. "<<include>>" .-> UC_PAY
+    UC_CO -.->|"«include»"| UC_KM
+    UC_CO -.->|"«include»"| UC_TT
+    UC_CO -.->|"«include»"| UC_PAY
 
-    UC_CASH --|> UC_PAY
-    UC_CARD --|> UC_PAY
+    UC_CASH -->|"kế thừa"| UC_PAY
+    UC_CARD -->|"kế thừa"| UC_PAY
 
-    UC_INV -. "<<extend>>" .-> UC_CO
-    UC_PTS -. "<<extend>>" .-> UC_CO
+    UC_INV -.->|"«extend»"| UC_CO
+    UC_PTS -.->|"«extend»"| UC_CO
 
     UC_CASH --- TN
     UC_CARD --- PG
@@ -211,15 +211,15 @@ flowchart LR
     end
 
     TX --- UC_CO
-    UC_CO -. "<<include>>" .-> UC_EL
-    UC_CO -. "<<include>>" .-> UC_FEE
-    UC_CO -. "<<include>>" .-> UC_PAY
+    UC_CO -.->|"«include»"| UC_EL
+    UC_CO -.->|"«include»"| UC_FEE
+    UC_CO -.->|"«include»"| UC_PAY
 
-    UC_CASH --|> UC_PAY
-    UC_CARD --|> UC_PAY
+    UC_CASH -->|"kế thừa"| UC_PAY
+    UC_CARD -->|"kế thừa"| UC_PAY
 
-    UC_INV -. "<<extend>>" .-> UC_CO
-    UC_ERR -. "<<extend>>" .-> UC_CO
+    UC_INV -.->|"«extend»"| UC_CO
+    UC_ERR -.->|"«extend»"| UC_CO
 
     UC_CASH --- NV
     UC_CARD --- PG
@@ -266,15 +266,15 @@ flowchart LR
     end
 
     KH --- UC_RET
-    UC_RET -. "<<include>>" .-> UC_FEE
-    UC_RET -. "<<include>>" .-> UC_UPD
-    UC_RET -. "<<include>>" .-> UC_PAY
+    UC_RET -.->|"«include»"| UC_FEE
+    UC_RET -.->|"«include»"| UC_UPD
+    UC_RET -.->|"«include»"| UC_PAY
 
-    UC_CASH --|> UC_PAY
-    UC_CARD --|> UC_PAY
+    UC_CASH -->|"kế thừa"| UC_PAY
+    UC_CARD -->|"kế thừa"| UC_PAY
 
-    UC_INV -. "<<extend>>" .-> UC_RET
-    UC_TAXI -. "<<extend>>" .-> UC_RET
+    UC_INV -.->|"«extend»"| UC_RET
+    UC_TAXI -.->|"«extend»"| UC_RET
 
     UC_CASH --- NV
     UC_CARD --- PG
