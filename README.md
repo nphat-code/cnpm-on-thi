@@ -10,7 +10,7 @@ Tài liệu tổng hợp đề cương ôn tập, đề thi các năm và đáp 
 
 ### Giai đoạn 1 — Ăn chắc phần Bài tập UML (~5–6 điểm)
 Tập trung nắm vững ký hiệu, cấu trúc câu trả lời `a, b, c, d` và tự vẽ tay lại các sơ đồ:
-- [ ] **Use Case Diagram:** Actor chính/phụ, `<<include>>`, `<<extend>>`, Generalization → Câu 28–30 ([DapAn_BaiTap.md](DapAn_BaiTap.md)) + Câu 4 ([DapAn_2025_2026.md](DeThiCacNam/2025-2026/DapAn_2025_2026.md)).
+- [x] **Use Case Diagram:** Actor chính/phụ, `<<include>>`, `<<extend>>`, Generalization → Câu 28–30 ([DapAn_BaiTap.md](DapAn_BaiTap.md)) + Câu 4 ([DapAn_2025_2026.md](DeThiCacNam/2025-2026/DapAn_2025_2026.md)).
 - [ ] **Sequence Diagram:** Actor/Objects, Lifeline/Activation, `loop`/`alt`, synchronous/asynchronous/return/self-message → Câu 31–33 ([DapAn_BaiTap.md](DapAn_BaiTap.md)) + Câu 5 ([DapAn_2025_2026.md](DeThiCacNam/2025-2026/DapAn_2025_2026.md)).
 - [ ] **Class Diagram:** Abstract class, Inheritance, Enumeration, Interface (`uses ..>` vs `implement ..|>`), Composition (`*--`), Aggregation (`o--`), Multiplicity → Câu 34–35 ([DapAn_BaiTap.md](DapAn_BaiTap.md)) + Câu 6 ([DapAn_2025_2026.md](DeThiCacNam/2025-2026/DapAn_2025_2026.md)).
 - [ ] **Phân loại & đặc tả yêu cầu:** FR vs NFR (*Product / Organisational / External*), viết lại yêu cầu đo lường được, đề xuất Usability → Câu 25–27 ([DapAn_BaiTap.md](DapAn_BaiTap.md)).
@@ -52,3 +52,4 @@ Tập trung nắm vững ký hiệu, cấu trúc câu trả lời `a, b, c, d` v
 | **HK1, 2023–2024** | [DeThi_2023_2024.md](DeThiCacNam/2023-2024/DeThi_2023_2024.md) | [DapAn_2023_2024.md](DeThiCacNam/2023-2024/DapAn_2023_2024.md) | Trung bình |
 | **HK2, 2022–2023** | [DeThi_2022_2023.md](DeThiCacNam/2022-2023/DeThi_2022_2023.md) | [DapAn_2022_2023.md](DeThiCacNam/2022-2023/DapAn_2022_2023.md) | Thấp (form cũ) |
 | **HK1, 2020–2021** | [DeThi_2020_2021.md](DeThiCacNam/2020-2021/DeThi_2020_2021.md) | [DapAn_2020_2021.md](DeThiCacNam/2020-2021/DapAn_2020_2021.md) | Thấp (form cũ) |
+
