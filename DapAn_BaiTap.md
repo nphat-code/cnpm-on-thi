@@ -311,31 +311,31 @@ sequenceDiagram
     participant S as Server
     participant AS as Advisor Screen
 
-    M->>+WS: mở màn hình xưởng()
-    WS->>+S: lấy danh sách phiếu sửa chữa chờ()
-    S-->>-WS: danh sách phiếu sửa chữa
-    WS-->>-M: hiển thị danh sách phiếu
+    M->>+WS: mở màn hình()
+    WS->>+S: lấy DS phiếu chờ()
+    S-->>-WS: DS phiếu
+    WS-->>-M: hiển thị DS phiếu
 
-    M->>+WS: chọn phiếu sửa chữa(mã phiếu)
+    M->>+WS: chọn phiếu(mã)
     loop Với mỗi hạng mục trong phiếu
         alt Còn đủ phụ tùng
-            M->>WS: cập nhật trạng thái("đang sửa")
-            WS->>+S: cập nhật trạng thái hạng mục(mã hạng mục, "đang sửa")
-            S-->>-WS: kết quả cập nhật
-            M->>WS: cập nhật trạng thái("đã xong")
-            WS->>+S: cập nhật trạng thái hạng mục(mã hạng mục, "đã xong")
-            S-)+AS: thông báo hạng mục hoàn thành(biển số xe)
+            M->>WS: cập nhật("đang sửa")
+            WS->>+S: cập nhật trạng thái("đang sửa")
+            S-->>-WS: kết quả
+            M->>WS: cập nhật("đã xong")
+            WS->>+S: cập nhật trạng thái("đã xong")
+            S-)+AS: báo hoàn thành(biển số xe)
             deactivate AS
-            S-->>-WS: kết quả cập nhật
+            S-->>-WS: kết quả
         else Hết phụ tùng
-            M->>WS: đánh dấu thiếu phụ tùng(mã hạng mục)
-            WS->>+S: báo cáo thiếu phụ tùng(mã hạng mục)
-            S->>S: cập nhật danh sách phụ tùng cần đặt()
-            S-->>-WS: kết quả báo cáo
+            M->>WS: đánh dấu thiếu phụ tùng()
+            WS->>+S: báo thiếu phụ tùng()
+            S->>S: cập nhật DS phụ tùng cần đặt()
+            S-->>-WS: kết quả
         end
     end
-    WS->>WS: làm mới danh sách phiếu sửa chữa()
-    WS-->>-M: hiển thị danh sách phiếu mới
+    WS->>WS: làm mới DS phiếu()
+    WS-->>-M: hiển thị DS mới
 ```
 
 ---
@@ -365,31 +365,31 @@ sequenceDiagram
     participant S as Server
     participant SS as Shop Screen
 
-    SH->>+DA: mở ứng dụng giao hàng()
-    DA->>+S: lấy danh sách chuyến giao chờ()
-    S-->>-DA: danh sách chuyến giao
-    DA-->>-SH: hiển thị danh sách chuyến giao
+    SH->>+DA: mở ứng dụng()
+    DA->>+S: lấy DS chuyến giao()
+    S-->>-DA: DS chuyến giao
+    DA-->>-SH: hiển thị DS chuyến giao
 
-    SH->>+DA: chọn chuyến giao(mã chuyến)
+    SH->>+DA: chọn chuyến(mã)
     loop Với mỗi kiện hàng trong chuyến
         alt Liên lạc được với người nhận
-            SH->>DA: cập nhật trạng thái("đang giao")
-            DA->>+S: cập nhật trạng thái kiện hàng(mã kiện, "đang giao")
-            S-->>-DA: kết quả cập nhật
-            SH->>DA: cập nhật trạng thái("đã giao")
-            DA->>+S: cập nhật trạng thái kiện hàng(mã kiện, "đã giao")
-            S-)+SS: thông báo giao thành công(mã đơn)
+            SH->>DA: cập nhật("đang giao")
+            DA->>+S: cập nhật trạng thái("đang giao")
+            S-->>-DA: kết quả
+            SH->>DA: cập nhật("đã giao")
+            DA->>+S: cập nhật trạng thái("đã giao")
+            S-)+SS: báo giao thành công(mã đơn)
             deactivate SS
-            S-->>-DA: kết quả cập nhật
+            S-->>-DA: kết quả
         else Không liên lạc được
-            SH->>DA: đánh dấu giao thất bại(mã kiện)
-            DA->>+S: báo cáo giao thất bại(mã kiện)
-            S->>S: xếp lại lịch giao(mã kiện)
-            S-->>-DA: kết quả báo cáo
+            SH->>DA: đánh dấu giao thất bại()
+            DA->>+S: báo giao thất bại()
+            S->>S: xếp lại lịch giao()
+            S-->>-DA: kết quả
         end
     end
-    DA->>DA: làm mới danh sách chuyến giao()
-    DA-->>-SH: hiển thị danh sách mới
+    DA->>DA: làm mới DS chuyến giao()
+    DA-->>-SH: hiển thị DS mới
 ```
 
 ---
@@ -419,28 +419,28 @@ sequenceDiagram
     participant S as Server
     participant ST as Student Screen
 
-    AS->>+AC: mở màn hình giáo vụ()
-    AC->>+S: lấy danh sách phiếu đăng ký chờ()
-    S-->>-AC: danh sách phiếu đăng ký
-    AC-->>-AS: hiển thị danh sách phiếu
+    AS->>+AC: mở màn hình()
+    AC->>+S: lấy DS phiếu chờ()
+    S-->>-AC: DS phiếu
+    AC-->>-AS: hiển thị DS phiếu
 
-    AS->>+AC: chọn phiếu duyệt(mã phiếu)
+    AS->>+AC: chọn phiếu(mã)
     loop Với mỗi học phần trong phiếu
         alt Lớp còn chỗ
-            AS->>AC: duyệt học phần(mã học phần)
-            AC->>+S: cập nhật duyệt học phần(mã phiếu, mã học phần)
-            S->>S: giảm số chỗ còn lại của lớp(mã lớp)
-            S-->>-AC: kết quả duyệt
+            AS->>AC: duyệt học phần()
+            AC->>+S: cập nhật duyệt()
+            S->>S: giảm số chỗ còn lại()
+            S-->>-AC: kết quả
         else Lớp đã đầy
-            AS->>AC: từ chối học phần(mã học phần)
-            AC->>+S: báo cáo lớp đầy(mã phiếu, mã học phần)
-            S-)+ST: thông báo đề nghị chọn lớp khác(mã phiếu)
+            AS->>AC: từ chối học phần()
+            AC->>+S: báo lớp đầy()
+            S-)+ST: báo chọn lớp khác(mã phiếu)
             deactivate ST
-            S-->>-AC: kết quả từ chối
+            S-->>-AC: kết quả
         end
     end
-    AC->>AC: làm mới danh sách phiếu đăng ký()
-    AC-->>-AS: hiển thị danh sách mới
+    AC->>AC: làm mới DS phiếu()
+    AC-->>-AS: hiển thị DS mới
 ```
 
 ---
