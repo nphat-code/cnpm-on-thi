@@ -312,28 +312,29 @@ sequenceDiagram
     participant AS as Advisor Screen
 
     M->>+WS: mở màn hình xưởng()
-    WS->>+S: lấyDanhSáchPhiếuChờ()
-    S-->>-WS: trả về danh sách phiếu
+    WS->>+S: lấy danh sách phiếu sửa chữa chờ()
+    S-->>-WS: danh sách phiếu sửa chữa
     WS-->>-M: hiển thị danh sách phiếu
 
-    M->>+WS: chọnPhiếuSửaChữa(mãPhiếu)
+    M->>+WS: chọn phiếu sửa chữa(mã phiếu)
     loop Với mỗi hạng mục trong phiếu
         alt Còn đủ phụ tùng
-            M->>WS: cậpNhậtTrạngThái("đang sửa")
-            WS->>+S: updateItemStatus(id, "đang sửa")
+            M->>WS: cập nhật trạng thái("đang sửa")
+            WS->>+S: cập nhật trạng thái hạng mục(mã hạng mục, "đang sửa")
             S-->>-WS: kết quả cập nhật
-            M->>WS: cậpNhậtTrạngThái("đã xong")
-            WS->>+S: updateItemStatus(id, "đã xong")
-            S-)AS: thôngBáoHoànThành(hạngMục, biểnSốXe)
+            M->>WS: cập nhật trạng thái("đã xong")
+            WS->>+S: cập nhật trạng thái hạng mục(mã hạng mục, "đã xong")
+            S-)+AS: thông báo hạng mục hoàn thành(biển số xe)
+            deactivate AS
             S-->>-WS: kết quả cập nhật
         else Hết phụ tùng
-            M->>WS: đánhDấuThiếuPhụTùng(id)
-            WS->>+S: reportMissingParts(id)
-            S->>S: cậpNhậtDSPhụTùngCầnĐặt()
+            M->>WS: đánh dấu thiếu phụ tùng(mã hạng mục)
+            WS->>+S: báo cáo thiếu phụ tùng(mã hạng mục)
+            S->>S: cập nhật danh sách phụ tùng cần đặt()
             S-->>-WS: kết quả báo cáo
         end
     end
-    WS->>WS: làmMớiDanhSáchPhiếu()
+    WS->>WS: làm mới danh sách phiếu sửa chữa()
     WS-->>-M: hiển thị danh sách phiếu mới
 ```
 
@@ -365,28 +366,29 @@ sequenceDiagram
     participant SS as Shop Screen
 
     SH->>+DA: mở ứng dụng giao hàng()
-    DA->>+S: lấyDanhSáchChuyếnGiaoChờ()
-    S-->>-DA: trả về danh sách chuyến giao
+    DA->>+S: lấy danh sách chuyến giao chờ()
+    S-->>-DA: danh sách chuyến giao
     DA-->>-SH: hiển thị danh sách chuyến giao
 
-    SH->>+DA: chọnChuyếnGiao(mãChuyến)
+    SH->>+DA: chọn chuyến giao(mã chuyến)
     loop Với mỗi kiện hàng trong chuyến
         alt Liên lạc được với người nhận
-            SH->>DA: cậpNhậtTrạngThái("đang giao")
-            DA->>+S: updatePackageStatus(id, "đang giao")
+            SH->>DA: cập nhật trạng thái("đang giao")
+            DA->>+S: cập nhật trạng thái kiện hàng(mã kiện, "đang giao")
             S-->>-DA: kết quả cập nhật
-            SH->>DA: cậpNhậtTrạngThái("đã giao")
-            DA->>+S: updatePackageStatus(id, "đã giao")
-            S-)SS: thôngBáoGiaoThànhCông(mãĐơn)
+            SH->>DA: cập nhật trạng thái("đã giao")
+            DA->>+S: cập nhật trạng thái kiện hàng(mã kiện, "đã giao")
+            S-)+SS: thông báo giao thành công(mã đơn)
+            deactivate SS
             S-->>-DA: kết quả cập nhật
         else Không liên lạc được
-            SH->>DA: đánhDấuGiaoThấtBại(id)
-            DA->>+S: reportDeliveryFailed(id)
-            S->>S: xếpLạiLịchGiao(id)
+            SH->>DA: đánh dấu giao thất bại(mã kiện)
+            DA->>+S: báo cáo giao thất bại(mã kiện)
+            S->>S: xếp lại lịch giao(mã kiện)
             S-->>-DA: kết quả báo cáo
         end
     end
-    DA->>DA: làmMớiDanhSáchChuyếnGiao()
+    DA->>DA: làm mới danh sách chuyến giao()
     DA-->>-SH: hiển thị danh sách mới
 ```
 
@@ -418,25 +420,26 @@ sequenceDiagram
     participant ST as Student Screen
 
     AS->>+AC: mở màn hình giáo vụ()
-    AC->>+S: lấyDSPhiếuĐăngKýChờ()
-    S-->>-AC: trả về danh sách phiếu
+    AC->>+S: lấy danh sách phiếu đăng ký chờ()
+    S-->>-AC: danh sách phiếu đăng ký
     AC-->>-AS: hiển thị danh sách phiếu
 
-    AS->>+AC: chọnPhiếuDuyệt(mãPhiếu)
+    AS->>+AC: chọn phiếu duyệt(mã phiếu)
     loop Với mỗi học phần trong phiếu
         alt Lớp còn chỗ
-            AS->>AC: duyệtHọcPhần(mãHP)
-            AC->>+S: approveCourse(mãPhiếu, mãHP)
-            S->>S: giảmSốChỗCònLại(mãLớp)
+            AS->>AC: duyệt học phần(mã học phần)
+            AC->>+S: cập nhật duyệt học phần(mã phiếu, mã học phần)
+            S->>S: giảm số chỗ còn lại của lớp(mã lớp)
             S-->>-AC: kết quả duyệt
         else Lớp đã đầy
-            AS->>AC: từChốiHọcPhần(mãHP)
-            AC->>+S: reportClassFull(mãPhiếu, mãHP)
-            S-)ST: thôngBáoChọnLớpKhác(mãPhiếu)
+            AS->>AC: từ chối học phần(mã học phần)
+            AC->>+S: báo cáo lớp đầy(mã phiếu, mã học phần)
+            S-)+ST: thông báo đề nghị chọn lớp khác(mã phiếu)
+            deactivate ST
             S-->>-AC: kết quả từ chối
         end
     end
-    AC->>AC: làmMớiDSPhiếuĐăngKý()
+    AC->>AC: làm mới danh sách phiếu đăng ký()
     AC-->>-AS: hiển thị danh sách mới
 ```
 
