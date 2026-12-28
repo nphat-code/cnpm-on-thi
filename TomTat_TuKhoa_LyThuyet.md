@@ -90,3 +90,4 @@
 - **Stakeholder *(Câu 7)*:** 4 loại (End-user, Customer, Dev/Manager, Regulator). 4 vấn đề thu thập: không biết mình muốn gì, thuật ngữ chuyên ngành, mâu thuẫn giữa stakeholder, chính trị nội bộ/thay đổi liên tục.
 - **Quản lý thay đổi yêu cầu *(Câu 21)*:** 3 bước (Phân tích vấn đề → Phân tích tác động & chi phí → Triển khai). XP không dùng quy trình nặng nề mà đổi trực tiếp qua User Story.
 - **Đặc tả Use Case *(Câu 23)*:** Tên, Actor, Mô tả, Tiền điều kiện, Hậu điều kiện, Luồng chính, Luồng ngoại lệ.
+
