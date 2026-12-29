@@ -482,14 +482,14 @@ sequenceDiagram
   - *Enumeration:* `PurchaseStates` (`pending`, `shipping`, `delivered`, `cancelled`).
   - *Interface:* `Renderer` (`+render()`).
 - **c & d. Quan hệ & Multiplicity:**
-  - `StoreProduct (1)` **Composition (`*--`)** `Accessory (0..*)` *(xóa `StoreProduct` xóa `Accessory`)*.
-  - `Catalog (1)` **Composition (`*--`)** `StoreProduct (1..*)` *(không tồn tại ngoài `Catalog`)*.
-  - `CartProduct (0..*)` **Association (`-->`)** `Accessory (0..*)` *(chỉ tham chiếu, không sở hữu)*.
-  - `Purchase (0..1)` **Aggregation (`o--`)** `CartProduct (1..*)` *(`CartProduct` tồn tại độc lập trong giỏ hàng)*.
-  - `Purchase` **Association (`-->`)** `PurchaseStates` *(dùng enum trạng thái)*.
-  - `Customer (1)` **Association (`--`)** `Purchase (0..*)`.
-  - `Store (1)` **Composition (`*--`)** `Purchase (1..*)` *(đơn mua không tồn tại ngoài `Store`)*.
-  - `Purchase`, `Catalog` **Dependency (`..>`)** `Renderer` *(sử dụng interface để hiển thị)*.
+  - `StoreProduct (1)` **Composition (`*--`)** `Accessory (0..*)`
+  - `Catalog (1)` **Composition (`*--`)** `StoreProduct (1..*)`
+  - `CartProduct (0..*)` **Association (`-->`)** `Accessory (0..*)`
+  - `Purchase (0..1)` **Aggregation (`o--`)** `CartProduct (1..*)`
+  - `Purchase` **Association (`-->`)** `PurchaseStates`
+  - `Customer (1)` **Association (`--`)** `Purchase (0..*)`
+  - `Store (1)` **Composition (`*--`)** `Purchase (1..*)`
+  - `Purchase`, `Catalog` **Dependency (`..>`)** `Renderer`
 
 ```mermaid
 classDiagram
@@ -604,13 +604,13 @@ classDiagram
   - *Enumeration:* `RentalStatus` (`reserved`, `renting`, `returned`, `overdue`).
   - *Interface:* `Exportable` (`+export()`).
 - **c & d. Quan hệ & Multiplicity:**
-  - `Camera (1)` **Composition (`*--`)** `CameraUnit (1..*)` *(xóa `Camera` xóa `CameraUnit`)*.
-  - `Collection (0..*)` **Aggregation (`o--`)** `Equipment (0..*)` *(xóa `Collection` thiết bị vẫn còn)*.
-  - `Rental (0..*)` **Aggregation (`o--`)** `CameraUnit (1..*)` *(`CameraUnit` tồn tại độc lập, có thể nằm trong 0..* phiếu theo thời gian)*.
-  - `Rental` **Association (`-->`)** `RentalStatus` *(dùng enum trạng thái)*.
-  - `Renter (1)` **Association (`--`)** `Rental (0..*)`.
-  - `RentalShop (1)` **Composition (`*--`)** `Rental (0..*)` *(phiếu thuê không tồn tại ngoài cửa hàng)*.
-  - `Rental`, `Collection` **Realization (`..|>`)** `Exportable` *(hiện thực interface)*.
+  - `Camera (1)` **Composition (`*--`)** `CameraUnit (1..*)`
+  - `Collection (0..*)` **Aggregation (`o--`)** `Equipment (0..*)`
+  - `Rental (0..*)` **Aggregation (`o--`)** `CameraUnit (1..*)`
+  - `Rental` **Association (`-->`)** `RentalStatus`
+  - `Renter (1)` **Association (`--`)** `Rental (0..*)`
+  - `RentalShop (1)` **Composition (`*--`)** `Rental (0..*)`
+  - `Rental`, `Collection` **Realization (`..|>`)** `Exportable`
 
 ```mermaid
 classDiagram
