@@ -467,18 +467,29 @@ sequenceDiagram
 > - **d.** Ghi rõ multiplicity trên các quan hệ.
 
 **Trả lời:**
-- **a & b. Thành phần chính:**
-  - *Abstract Class:* `Product` (`#id`, `#name`, `#price` — `protected`).
-  - *Kế thừa:* `StoreProduct`, `CartProduct` kế thừa `Product`.
+- **a. Danh sách Class (Attributes & Methods):**
+  - `Product` *(abstract)*: `#id`, `#name`, `#price`.
+  - `StoreProduct`: `-accessories: List<Accessory>`, `-availableColors: List<String>`.
+  - `CartProduct`: `-selectedAccessories: List<Accessory>`, `-quantity`, `-color`, `-subtotal`.
+  - `Accessory`: `-id`, `-name`, `-price`.
+  - `Catalog`: `-products: List<StoreProduct>`.
+  - `Purchase`: `-purchaseId`, `-orderDate`, `-shippingAddress`, `-items: List<CartProduct>`, `-state: PurchaseStates`, `-totalAmount`, `-note`; `+addProduct()`, `+removeProduct()`, `+confirmOrder()`, `+changeState()`, `+displayOrder()`.
+  - `Customer`: `-customerId`, `-purchases: List<Purchase>`; `+createPurchase()`, `+trackPurchase(purchaseId)`.
+  - `Store`: `-purchases: List<Purchase>`; `+addPurchase()`, `+removePurchase()`, `+notifyDelivered()`.
+- **b. Lớp trừu tượng, Kế thừa, Enumeration & Interface:**
+  - *Abstract Class:* `Product` (các thuộc tính `protected #` chỉ lớp con truy cập).
+  - *Kế thừa (`Inheritance`):* `StoreProduct`, `CartProduct` kế thừa `Product`.
   - *Enumeration:* `PurchaseStates` (`pending`, `shipping`, `delivered`, `cancelled`).
-  - *Interface:* `Renderer` (`+render()`). `Purchase` và `Catalog` **sử dụng** (`Dependency ..>`) `Renderer`.
+  - *Interface:* `Renderer` (`+render()`).
 - **c & d. Quan hệ & Multiplicity:**
-  - `StoreProduct "1" *-- "0..*" Accessory` (Composition — xóa `StoreProduct` xóa `Accessory`).
-  - `Catalog "1" *-- "1..*" StoreProduct` (Composition — không tồn tại ngoài `Catalog`).
-  - `CartProduct "0..*" --> "0..*" Accessory` (Association — chỉ tham chiếu, không sở hữu).
-  - `Purchase "0..*" o-- "1..*" CartProduct` (Aggregation — `CartProduct` tồn tại độc lập).
-  - `Customer "1" -- "0..*" Purchase` (Association).
-  - `Store "1" *-- "1..*" Purchase` (Composition — không tồn tại ngoài `Store`).
+  - `StoreProduct (1)` **Composition (`*--`)** `Accessory (0..*)` *(xóa `StoreProduct` xóa `Accessory`)*.
+  - `Catalog (1)` **Composition (`*--`)** `StoreProduct (1..*)` *(không tồn tại ngoài `Catalog`)*.
+  - `CartProduct (0..*)` **Association (`-->`)** `Accessory (0..*)` *(chỉ tham chiếu, không sở hữu)*.
+  - `Purchase (0..1)` **Aggregation (`o--`)** `CartProduct (1..*)` *(`CartProduct` tồn tại độc lập trong giỏ hàng)*.
+  - `Purchase` **Association (`-->`)** `PurchaseStates` *(dùng enum trạng thái)*.
+  - `Customer (1)` **Association (`--`)** `Purchase (0..*)`.
+  - `Store (1)` **Composition (`*--`)** `Purchase (1..*)` *(đơn mua không tồn tại ngoài `Store`)*.
+  - `Purchase`, `Catalog` **Dependency (`..>`)** `Renderer` *(sử dụng interface để hiển thị)*.
 
 ```mermaid
 classDiagram
@@ -549,7 +560,7 @@ classDiagram
     StoreProduct "1" *-- "0..*" Accessory
     Catalog "1" *-- "1..*" StoreProduct
     CartProduct "0..*" --> "0..*" Accessory
-    Purchase "0..*" o-- "1..*" CartProduct
+    Purchase "0..1" o-- "1..*" CartProduct
     Purchase --> PurchaseStates
     Customer "1" -- "0..*" Purchase
     Store "1" *-- "1..*" Purchase
@@ -578,17 +589,28 @@ classDiagram
 > - **d.** Ghi rõ multiplicity trên các quan hệ.
 
 **Trả lời:**
-- **a & b. Thành phần chính:**
-  - *Abstract Class:* `Equipment` (`#equipmentId`, `#name`, `#manufactureYear` — `protected`).
-  - *Kế thừa:* `Camera`, `Tripod` kế thừa `Equipment`.
+- **a. Danh sách Class (Attributes & Methods):**
+  - `Equipment` *(abstract)*: `#equipmentId`, `#name`, `#manufactureYear`.
+  - `Camera`: `-resolution`, `-units: List<CameraUnit>`.
+  - `Tripod`: `-maxHeight`.
+  - `CameraUnit`: `-serialNumber`, `-warehouseLocation`.
+  - `Collection`: `-name`, `-equipments: List<Equipment>`; `+export()`.
+  - `Rental`: `-rentalId`, `-rentalDate`, `-dueDate`, `-units: List<CameraUnit>`, `-status: RentalStatus`; `+addUnit()`, `+removeUnit()`, `+extendRental()`, `+changeStatus()`, `+export()`.
+  - `Renter`: `-renterId`, `-rentals: List<Rental>`; `+createRental()`, `+trackRental(rentalId)`.
+  - `RentalShop`: `-rentals: List<Rental>`; `+addRental()`, `+removeRental()`, `+notifyOverdue()`.
+- **b. Lớp trừu tượng, Kế thừa, Enumeration & Interface:**
+  - *Abstract Class:* `Equipment` (các thuộc tính `protected #` chỉ lớp con truy cập).
+  - *Kế thừa (`Inheritance`):* `Camera`, `Tripod` kế thừa `Equipment`.
   - *Enumeration:* `RentalStatus` (`reserved`, `renting`, `returned`, `overdue`).
-  - *Interface:* `Exportable` (`+export()`). `Rental` và `Collection` **hiện thực** (`Realization <|..`) `Exportable`.
+  - *Interface:* `Exportable` (`+export()`).
 - **c & d. Quan hệ & Multiplicity:**
-  - `Camera "1" *-- "1..*" CameraUnit` (Composition — xóa `Camera` xóa `CameraUnit`).
-  - `Collection "0..*" o-- "0..*" Equipment` (Aggregation — xóa `Collection` thiết bị vẫn còn).
-  - `Rental "0..*" o-- "1..*" CameraUnit` (Aggregation — `CameraUnit` tồn tại độc lập, có thể nằm trong 0..* phiếu theo thời gian).
-  - `Renter "1" -- "0..*" Rental` (Association).
-  - `RentalShop "1" *-- "0..*" Rental` (Composition — phiếu thuê không tồn tại ngoài cửa hàng).
+  - `Camera (1)` **Composition (`*--`)** `CameraUnit (1..*)` *(xóa `Camera` xóa `CameraUnit`)*.
+  - `Collection (0..*)` **Aggregation (`o--`)** `Equipment (0..*)` *(xóa `Collection` thiết bị vẫn còn)*.
+  - `Rental (0..*)` **Aggregation (`o--`)** `CameraUnit (1..*)` *(`CameraUnit` tồn tại độc lập, có thể nằm trong 0..* phiếu theo thời gian)*.
+  - `Rental` **Association (`-->`)** `RentalStatus` *(dùng enum trạng thái)*.
+  - `Renter (1)` **Association (`--`)** `Rental (0..*)`.
+  - `RentalShop (1)` **Composition (`*--`)** `Rental (0..*)` *(phiếu thuê không tồn tại ngoài cửa hàng)*.
+  - `Rental`, `Collection` **Realization (`..|>`)** `Exportable` *(hiện thực interface)*.
 
 ```mermaid
 classDiagram
